@@ -1,0 +1,1018 @@
+
+/* ============================= */
+/*           GRUNDLAYOUT          */
+/* ============================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: Verdana, sans-serif;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 20% 20%, #32105c 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, #063b60 0%, transparent 50%),
+        linear-gradient(135deg, #080516, #100b2b, #050d1c);
+
+    background-size: 200% 200%;
+    animation: cyberBackground 12s ease infinite;
+}
+
+/* ============================= */
+/*       HINTERGRUND              */
+/* ============================= */
+
+@keyframes cyberBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ============================= */
+/*          PLAYGROUND            */
+/* ============================= */
+
+.playGround {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    padding: 20px;
+    gap: 10px;
+}
+
+/* ============================= */
+/*              TITEL              */
+/* ============================= */
+
+.header {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 10px;
+
+
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 900;
+    text-align: center;
+
+    text-shadow:
+        0 0 10px #7040ff,
+        0 0 25px #7040ff88;
+}
+
+/* ============================= */
+/*             SCORE               */
+/* ============================= */
+
+.Score {
+    position: absolute;
+
+    top: 5%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: max-content;
+    max-width: 90%;
+
+    padding: 13px 28px;
+
+    border: 2px solid #a477ff;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #251047ee,
+        #101c3dee
+    );
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: white;
+
+    font-size: clamp(25px, 4vw, 42px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-align: center;
+
+    text-shadow:
+        0 0 8px white,
+        0 0 18px #a477ff;
+
+    box-shadow:
+        0 0 12px #874bff,
+        0 0 30px #7040ff88,
+        inset 0 0 15px #ffffff18;
+
+    z-index: 100;
+    pointer-events: none;
+
+    animation: scoreGlow 3s ease-in-out infinite;
+}
+
+/* ============================= */
+/*          SCORE GLOW             */
+/* ============================= */
+
+@keyframes scoreGlow {
+    0%, 100% {
+        border-color: #a477ff;
+
+        box-shadow:
+            0 0 12px #874bff,
+            0 0 30px #7040ff88,
+            inset 0 0 15px #ffffff18;
+    }
+
+    50% {
+        border-color: #00d9ff;
+
+        box-shadow:
+            0 0 15px #00d9ff,
+            0 0 35px #00d9ff88,
+            inset 0 0 18px #00d9ff22;
+    }
+}
+
+/* ============================= */
+/*        FARB-BUTTONS             */
+/* ============================= */
+
+.colorButton {
+    width: 92%;
+    min-height: 75px;
+
+    justify-self: center;
+    align-self: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px;
+
+    border: 3px solid #a477ff;
+    border-radius: 20px;
+
+    color: white;
+
+    font-family: Verdana, sans-serif;
+    font-size: clamp(19px, 2.5vw, 29px);
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    text-align: center;
+    line-height: 1.2;
+
+    text-shadow: 0 2px 5px #00000099;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px #00000055,
+        0 0 12px #7040ff55,
+        inset 0 0 12px #ffffff22;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.colorButton:hover {
+    transform: scale(1.06);
+
+    border-color: #54e5ff;
+
+    box-shadow:
+        0 5px 18px #00000066,
+        0 0 22px #00c8ff99,
+        inset 0 0 15px #ffffff33;
+}
+
+.colorButton:active {
+    transform: scale(0.94);
+}
+
+/* ============================= */
+/*          RUNDER TIMER           */
+/* ============================= */
+
+.timer {
+    /* Fortschritt hier einstellen: 0% bis 100% */
+    --progress: 100%;
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 190px;
+    height: 190px;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Der farbige Kreis richtet sich nach --progress */
+    background: conic-gradient(
+        #a65cff 0%,
+        #00d9ff var(--progress),
+        #302849 var(--progress),
+        #302849 100%
+    );
+
+    color: white;
+
+    font-family: Verdana, sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    font-variant-numeric: tabular-nums;
+
+    text-shadow:
+        0 0 8px white,
+        0 0 18px #a65cff;
+
+    box-shadow:
+        0 0 15px #a65cff,
+        0 0 35px #7040ff88,
+        0 0 60px #00d9ff44;
+
+    z-index: 120;
+}
+
+/* Innerer Kreis */
+
+.timer::before {
+    content: "";
+
+    position: absolute;
+
+    width: 165px;
+    height: 165px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #171326,
+        #090817
+    );
+
+    border: 2px solid #68449b;
+
+    box-shadow:
+        inset 0 0 20px #a65cff33,
+        0 0 15px #00000088;
+}
+
+/* Timer-Text */
+
+.timer span {
+    position: relative;
+    z-index: 2;
+}
+
+/* ============================= */
+/*         START BUTTON            */
+/* ============================= */
+
+.startButton {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: clamp(230px, 35vw, 340px);
+    min-height: 100px;
+
+    padding: 20px 30px;
+
+    border: 3px solid #d0aaff;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #a65cff,
+        #6332db,
+        #087fae
+    );
+
+    color: white;
+
+    font-family: Verdana, sans-serif;
+    font-size: clamp(27px, 3.5vw, 38px);
+    font-weight: 900;
+
+    letter-spacing: 4px;
+    text-align: center;
+
+    text-shadow:
+        0 0 8px white,
+        0 0 18px #d0aaff;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px #00000066,
+        0 0 18px #a65cff,
+        0 0 40px #7040ffbb,
+        0 0 70px #00c8ff55,
+        inset 0 0 20px #ffffff33;
+
+    z-index: 150;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        filter 0.25s ease;
+
+    animation: startPulse 2.5s ease-in-out infinite;
+}
+
+/* ============================= */
+/*       START ANIMATION           */
+/* ============================= */
+
+@keyframes startPulse {
+    0%, 100% {
+        filter: brightness(1);
+
+        box-shadow:
+            0 8px 20px #00000066,
+            0 0 18px #a65cff,
+            0 0 40px #7040ffbb,
+            0 0 70px #00c8ff55,
+            inset 0 0 20px #ffffff33;
+    }
+
+    50% {
+        filter: brightness(1.2);
+
+        box-shadow:
+            0 8px 20px #00000066,
+            0 0 25px #00d9ff,
+            0 0 50px #7040ff,
+            0 0 85px #00d9ff88,
+            inset 0 0 25px #ffffff55;
+    }
+}
+
+.startButton:hover {
+    transform: translate(-50%, -50%) scale(1.10);
+
+    border-color: #54e5ff;
+
+    filter: brightness(1.2);
+
+    box-shadow:
+        0 0 25px #00d9ff,
+        0 0 55px #7040ff,
+        0 0 90px #00d9ff99;
+}
+
+.startButton:active {
+    transform: translate(-50%, -50%) scale(0.96);
+}
+
+/* ============================= */
+/*             TABLET              */
+/* ============================= */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    .playGround {
+        padding: 16px;
+        gap: 8px;
+    }
+
+    .header {
+        font-size: 30px;
+    }
+
+    .Score {
+        top: 4%;
+        font-size: 32px;
+    }
+
+    .colorButton {
+        min-height: 68px;
+        font-size: 23px;
+    }
+
+    .timer {
+        width: 170px;
+        height: 170px;
+        font-size: 29px;
+    }
+
+    .timer::before {
+        width: 148px;
+        height: 148px;
+    }
+
+    .startButton {
+        top: 50%;
+        width: 280px;
+        min-height: 90px;
+        font-size: 32px;
+    }
+}
+
+/* ============================= */
+/*               HANDY             */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+    .playGround {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        grid-template-rows: repeat(6, minmax(0, 1fr));
+
+        padding: 12px;
+        gap: 5px;
+    }
+
+    .header {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        font-size: clamp(21px, 6vw, 29px);
+        padding: 5px;
+    }
+
+    .Score {
+        top: 3%;
+
+        padding: 11px 20px;
+
+        font-size: clamp(22px, 6vw, 32px);
+        border-radius: 16px;
+    }
+
+    .colorButton {
+        width: 95%;
+        min-height: 55px;
+
+        padding: 5px;
+
+        font-size: clamp(16px, 4.5vw, 22px);
+        border-radius: 15px;
+    }
+
+    .timer {
+        width: 155px;
+        height: 155px;
+        font-size: 27px;
+    }
+
+    .timer::before {
+        width: 135px;
+        height: 135px;
+    }
+
+    .startButton {
+        top: 50%;
+
+        width: min(85%, 280px);
+        min-height: 80px;
+
+        padding: 15px 20px;
+
+        font-size: clamp(24px, 7vw, 33px);
+        letter-spacing: 2px;
+
+        border-radius: 25px;
+    }
+}
+
+/* ============================= */
+/*       SEHR KLEINE HANDYS        */
+/* ============================= */
+
+@media (max-width: 360px) {
+
+    .playGround {
+        padding: 8px;
+        gap: 3px;
+    }
+
+    .header {
+        font-size: 21px;
+    }
+
+    .Score {
+        top: 3%;
+        padding: 9px 15px;
+        font-size: 22px;
+    }
+
+    .colorButton {
+        min-height: 48px;
+        font-size: 15px;
+    }
+
+    .timer {
+        width: 140px;
+        height: 140px;
+        font-size: 24px;
+    }
+
+    .timer::before {
+        width: 120px;
+        height: 120px;
+    }
+
+    .startButton {
+        top: 50%;
+
+        width: 85%;
+        min-height: 72px;
+
+        font-size: 24px;
+        border-radius: 22px;
+    }
+}
+
+/* ============================= */
+/*       BEWEGUNG REDUZIEREN       */
+/* ============================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================= */
+/*     ZUSAETZLICHE CYBER-VERLAEUFE */
+/* ============================= */
+
+/* Animierter Farbverlauf im Titel */
+
+
+
+@keyframes titleGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Bewegter Verlauf im vorhandenen Startbutton.
+   Die vorhandenen Farben bleiben erhalten. */
+.startButton {
+    background-size: 220% 220%;
+    animation:
+        startPulse 2.5s ease-in-out infinite,
+        startGradient 7s ease-in-out infinite;
+}
+
+@keyframes startGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Sanft wechselnder Neon-Rand der Grid-Buttons.
+   Die Button-Hintergrundfarben aus JavaScript werden NICHT überschrieben. */
+.colorButton {
+    animation: buttonNeon 4s ease-in-out infinite;
+}
+
+@keyframes buttonNeon {
+    0%, 100% {
+        border-color: #a477ff;
+        box-shadow:
+            0 5px 15px #00000055,
+            0 0 12px #7040ff55,
+            inset 0 0 12px #ffffff22;
+    }
+    50% {
+        border-color: #54e5ff;
+        box-shadow:
+            0 5px 15px #00000055,
+            0 0 18px #00c8ff77,
+            inset 0 0 14px #35eaff22;
+    }
+}
+
+/* Optionaler animierter Schriftverlauf:
+   Funktioniert, wenn der Button-Text im HTML in <span> steht. */
+.colorButton span {
+    background: linear-gradient(
+        100deg,
+        #ffffff,
+        #c7a6ff,
+        #70eaff,
+        #ffffff
+    );
+    background-size: 250% 250%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: buttonTextGradient 5s ease-in-out infinite;
+}
+
+@keyframes buttonTextGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Bewegungsreduktion auch auf die neuen Animationen anwenden */
+@media (prefers-reduced-motion: reduce) {
+    .header,
+    .startButton,
+    .colorButton,
+    .colorButton span {
+        animation: none !important;
+    }
+}
+
+
+/* ============================= */
+/*   FARBVERLAUF AUF ALLEN BUTTONS */
+/* ============================= */
+
+/* Gleicher bewegter Farbverlauf wie beim Start-Button.
+   background-image liegt über einer per JavaScript gesetzten background-color. */
+.colorButton {
+    background-image: linear-gradient(
+        135deg,
+        #a65cff,
+        #6332db,
+        #087fae,
+        #a65cff
+    );
+    background-size: 220% 220%;
+    animation:
+        startGradient 7s ease-in-out infinite,
+        buttonNeon 4s ease-in-out infinite;
+}
+
+/* Beim Darüberfahren bleibt der Farbverlauf erhalten. */
+.colorButton:hover {
+    background-image: linear-gradient(
+        135deg,
+        #a65cff,
+        #6332db,
+        #087fae,
+        #a65cff
+    );
+    background-size: 220% 220%;
+}
+
+/* Bewegungsreduktion auch für den Flächenverlauf */
+@media (prefers-reduced-motion: reduce) {
+    .colorButton {
+        animation: none !important;
+    }
+}
+
+
+/* ============================= */
+/*            GAME OVER           */
+/* ============================= */
+
+/* Das Game-Over-Fenster wird mittig über dem Spiel angezeigt.
+   Alle bestehenden Spiel-Styles bleiben unverändert. */
+.GameOver {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 25px;
+
+    width: min(90%, 450px);
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 40px 30px;
+
+    border: 3px solid #a477ff;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        145deg,
+        #251047ee,
+        #101c3dee,
+        #090817
+    );
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 20px #874bff,
+        0 0 45px #7040ff88,
+        0 0 75px #00d9ff33,
+        inset 0 0 25px #ffffff18;
+
+    z-index: 300;
+
+    animation: gameOverGlow 3s ease-in-out infinite;
+}
+
+/* GAME OVER TITEL */
+.headerOver {
+    margin: 0;
+
+    color: white;
+
+    font-family: Verdana, sans-serif;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 900;
+
+    text-align: center;
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 10px #a477ff,
+        0 0 25px #7040ff,
+        0 0 40px #00d9ff;
+}
+
+/* ERREICHTER SCORE */
+.ScoreOver {
+    margin: 0;
+
+    color: white;
+
+    font-family: Verdana, sans-serif;
+    font-size: clamp(25px, 5vw, 38px);
+    font-weight: 900;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 8px white,
+        0 0 20px #a477ff;
+}
+
+/* NOCHMAL SPIELEN BUTTON */
+.ButtonOver {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 75px;
+
+    padding: 15px 20px;
+
+    border: 3px solid #d0aaff;
+    border-radius: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #a65cff,
+        #6332db,
+        #087fae
+    );
+
+    background-size: 220% 220%;
+
+    color: white;
+
+    font-family: Verdana, sans-serif;
+    font-size: clamp(18px, 3vw, 25px);
+    font-weight: 900;
+
+    letter-spacing: 1px;
+    text-align: center;
+
+    text-shadow:
+        0 0 8px white,
+        0 0 15px #d0aaff;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px #a65cff,
+        0 0 35px #7040ff88,
+        inset 0 0 15px #ffffff33;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+
+    animation: gameOverButtonGradient 7s ease-in-out infinite;
+}
+
+.ButtonOver:hover {
+    transform: scale(1.06);
+
+    border-color: #54e5ff;
+
+    box-shadow:
+        0 0 20px #00d9ff,
+        0 0 45px #7040ff,
+        0 0 70px #00d9ff88;
+}
+
+.ButtonOver:active {
+    transform: scale(0.94);
+}
+
+/* NEON-RAND DES GAME-OVER-FENSTERS */
+@keyframes gameOverGlow {
+    0%, 100% {
+        border-color: #a477ff;
+
+        box-shadow:
+            0 0 20px #874bff,
+            0 0 45px #7040ff88,
+            0 0 75px #00d9ff33,
+            inset 0 0 25px #ffffff18;
+    }
+
+    50% {
+        border-color: #00d9ff;
+
+        box-shadow:
+            0 0 25px #00d9ff,
+            0 0 50px #7040ff,
+            0 0 85px #00d9ff66,
+            inset 0 0 25px #00d9ff22;
+    }
+}
+
+/* BEWEGTER FARBVERLAUF DES GAME-OVER-BUTTONS */
+@keyframes gameOverButtonGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* TABLET */
+@media (min-width: 601px) and (max-width: 900px) {
+    .GameOver {
+        width: min(85%, 420px);
+        padding: 35px 25px;
+        gap: 22px;
+    }
+}
+
+/* HANDY */
+@media (max-width: 600px) {
+    .GameOver {
+        width: 90%;
+        max-height: 88vh;
+        padding: 30px 20px;
+        gap: 20px;
+        border-radius: 25px;
+    }
+
+    .ButtonOver {
+        min-height: 65px;
+        border-radius: 18px;
+    }
+}
+
+/* SEHR KLEINE HANDYS */
+@media (max-width: 360px) {
+    .GameOver {
+        width: 94%;
+        padding: 24px 16px;
+        gap: 16px;
+    }
+
+    .headerOver {
+        letter-spacing: 2px;
+    }
+
+    .ButtonOver {
+        min-height: 58px;
+        font-size: 18px;
+    }
+}
+
+/* BEWEGUNG REDUZIEREN */
+@media (prefers-reduced-motion: reduce) {
+    .GameOver,
+    .ButtonOver {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ============================= */
+/*       START-BILDSCHIRM-HINWEIS */
+/* ============================= */
+
+.startDescription {
+    position: absolute;
+    top: calc(50% + clamp(65px, 8vh, 85px));
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: min(85%, 520px);
+    margin: 0;
+    padding: 16px 22px;
+
+    border: 2px solid #a477ff;
+    border-radius: 18px;
+
+    background: linear-gradient(135deg, #251047ee, #101c3dee);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: white;
+    font-family: Verdana, sans-serif;
+    font-size: clamp(14px, 1.8vw, 18px);
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+
+    text-shadow: 0 0 6px #ffffffaa, 0 0 14px #a477ff88;
+
+    box-shadow:
+        0 0 12px #874bff88,
+        0 0 25px #7040ff44,
+        inset 0 0 12px #ffffff12;
+
+    z-index: 145;
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .startDescription {
+        top: calc(50% + 70px);
+        width: min(85%, 480px);
+        padding: 14px 18px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .startDescription {
+        top: calc(50% + 65px);
+        width: 90%;
+        padding: 12px 15px;
+        font-size: 14px;
+        line-height: 1.5;
+        border-radius: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .startDescription {
+        top: calc(50% + 60px);
+        width: 94%;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}

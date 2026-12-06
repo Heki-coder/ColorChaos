@@ -1,0 +1,272 @@
+/* 
+/* BODY */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 20% 20%, #5415a8 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 80%, #006b9e 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 50%, #151039 0%, #03040c 100%);
+
+    background-size: 200% 200%;
+    animation: cyberBackground 12s ease-in-out infinite alternate;
+
+    position: relative;
+}
+
+/* BACKGROUND ANIMATION */
+
+@keyframes cyberBackground {
+    0% {
+        background-position: 0% 0%;
+        filter: hue-rotate(0deg);
+    }
+
+    50% {
+        background-position: 50% 100%;
+        filter: hue-rotate(20deg);
+    }
+
+    100% {
+        background-position: 100% 0%;
+        filter: hue-rotate(45deg);
+    }
+}
+
+/* HEADER – ZWISCHEN SCORE UND STARTBUTTON */
+
+.header {
+    position: fixed;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 100%;
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    z-index: 5;
+}
+
+/* TITEL – LEICHTER FARBVERLAUF */
+
+.header h1 {
+    background: linear-gradient(
+        90deg,
+        #b99aff,
+        #ffffff,
+        #8beaff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* START BUTTON – MITTIG */
+
+.future {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    padding: 22px 55px;
+
+    border: 1px solid rgba(151, 110, 255, .8);
+    border-radius: 18px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #5b28be,
+        #0c1335,
+        #0073aa
+    );
+
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px #8b5cff,
+        0 0 45px #7040ff88,
+        0 0 90px #008cff66,
+        0 25px 65px rgba(0,0,0,.8),
+        inset 0 1px 5px #ffffff44;
+
+    transition: .4s ease;
+}
+
+/* HOVER */
+
+.future:hover {
+    transform: translate(-50%, calc(-50% - 7px)) scale(1.06);
+
+    border-color: #75eeff;
+
+    box-shadow:
+        0 0 25px #9b5cff,
+        0 0 55px #744aff,
+        0 0 110px #00c8ff99,
+        0 30px 75px rgba(0,0,0,.85);
+}
+
+/* ARROW */
+
+.future .icon {
+    color: #70eaff;
+    font-size: 23px;
+    filter: drop-shadow(0 0 8px #00cfff);
+    transition: .4s ease;
+}
+
+.future:hover .icon {
+    transform: translate(7px, -3px);
+}
+
+.future:active {
+    transform: translate(-50%, -50%) scale(.96);
+}
+
+/* NORMALE BUTTONS – HINTERGRUND AUS JS */
+
+.colorButton {
+    min-width: 110px;
+    min-height: 85px;
+    padding: 18px 24px;
+
+    border-radius: 18px;
+
+    font-size: clamp(17px, 2vw, 23px);
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.colorButton:hover {
+    transform: scale(1.05);
+}
+
+/* BUTTON TEXT – LEICHTER FARBVERLAUF */
+
+.colorButton span {
+    background: linear-gradient(
+        90deg,
+        #b99aff,
+        #ffffff,
+        #8beaff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* TABLET */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    .header {
+        padding: 0 20px;
+    }
+
+    .future {
+        gap: 20px;
+        padding: 20px 42px;
+        font-size: 16px;
+    }
+
+    .colorButton {
+        min-width: 100px;
+        min-height: 78px;
+        padding: 16px 20px;
+        font-size: 19px;
+    }
+}
+
+/* HANDY */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 0 15px;
+    }
+
+    .header h1 {
+        font-size: clamp(22px, 6vw, 30px);
+    }
+
+    .future {
+        gap: 14px;
+        padding: 18px 30px;
+        font-size: 15px;
+        letter-spacing: 2px;
+        max-width: 85vw;
+    }
+
+    .future .icon {
+        font-size: 20px;
+    }
+
+    .colorButton {
+        min-width: 90px;
+        min-height: 70px;
+        padding: 14px 16px;
+        font-size: 17px;
+    }
+}
+
+/* KLEINE HANDYS */
+
+@media (max-width: 360px) {
+
+    .future {
+        padding: 16px 22px;
+        font-size: 13px;
+        letter-spacing: 1px;
+        gap: 10px;
+    }
+
+    .colorButton {
+        min-width: 80px;
+        min-height: 65px;
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+
+/* REDUZIERTE BEWEGUNG */
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+
+    .future,
+    .future .icon,
+    .colorButton {
+        transition: none;
+    }
+}
