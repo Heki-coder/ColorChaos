@@ -25,6 +25,12 @@ function getAnswer(state) {
     if (aktuelleRunde != null) {
         aktuelleRunde.kill();
         score.score += state;
+        if (state) {
+            flashScreen("#00FF00");
+        }
+        else {
+            flashScreen("#FF0000");
+        }
         score.show();
     }
     aktuelleRunde = new Runde();
@@ -37,8 +43,11 @@ setInterval(() => {
         timer.time--;
         timer.setTime(timer.time);
         if (timer.time < 0) {
+            score.score = 0;
+            score.show();
             console.log("finsih")
             timer.active = false;
+            aktuelleRunde.kill();
             gameOver = new GameOver(score.score, document.body);
         }
     }
