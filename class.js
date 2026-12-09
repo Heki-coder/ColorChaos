@@ -1,92 +1,84 @@
 const farben = [
-  ["Rot", "#FF0000"],
-  ["Blau", "#0000FF"],
-  ["Grün", "#008000"],
-  ["Gelb", "#FFFF00"],
-  ["Orange", "#FFA500"],
-  ["Lila", "#800080"],
-  ["Rosa", "#FFC0CB"],
-  ["Türkis", "#40E0D0"],
-  ["Schwarz", "#000000"],
-  ["Weiß", "#FFFFFF"]
+  "Rot",
+  "Blau",
+  "Grün",
+  "Gelb",
+  "Orange",
+  "Lila",
+  "Rosa",
+  "Türkis",
+  "Schwarz",
+  "Weiß"
 ];
 
+const farbcodes = [
+  "#FF0000",
+  "#0000FF",
+  "#008000",
+  "#FFFF00",
+  "#FFA500",
+  "#800080",
+  "#FFC0CB",
+  "#40E0D0",
+  "#000000",
+  "#FFFFFF"
+];
 
 
 function random(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function randomColor() {
-  const max = farben.length - 1;
-  const index = random(0, max);
-  const color = farben[index];
 
-  return color;
+function randomColor() {
+  const len = farben.length - 1;
+  let resultArray = [];
+  for (let i = 0; i < 2; i++) {
+    const colorIndex = random(0, len);
+    const colorHexIndex = random(0, len);
+    const array = [farben[colorIndex], farbcodes[colorHexIndex]];
+    resultArray.push(array);
+  }
+  console.log(resultArray);
+  return resultArray;
 }
 
-function getBgColor(hex) {
-  const [r, g, b] = hex.match(/[a-f\d]{2}/gi).map(v => parseInt(v, 16));
 
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const delta = max - min;
 
-  let h = 0;
-  let s = 0;
-  let l = (max + min) / 510;
+function flashScreen(color) {
+    const flash = document.querySelector(".screenFlash");
 
-  if (delta !== 0) {
-    s = delta / (255 - Math.abs(2 * l * 255 - 255));
+    flash.style.setProperty("--flash-color", color);
 
-    if (max === r) h = 60 * (((g - b) / delta) % 6);
-    else if (max === g) h = 60 * ((b - r) / delta + 2);
-    else h = 60 * ((r - g) / delta + 4);
+    flash.classList.remove("active");
 
-    h = (h + 360) % 360;
+    void flash.offsetWidth;
+
+    flash.classList.add("active");
+}
+
+function reverse(value) {
+  let result;
+  if (value[0] == "#") {
+    const index = farbcodes.indexOf(value);
+    result = farben[index];
+  }
+  else {
+    const index = farben.indexOf(value);
+    result = farbcodes[index];
   }
 
-  const luminance = color => {
-    const c = color.map(v => {
-      v /= 255;
-      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-  };
+  return result;
+}
 
-  let best = null;
-  let bestScore = Infinity;
-
-  for (let light = 0.01; light <= 0.99; light += 0.002) {
-    const c = (1 - Math.abs(2 * light - 1)) * s;
-    const x = c * (1 - Math.abs((h / 60 + 3) % 2 - 1));
-    const m = light - c / 2;
-
-    const values = h < 60 ? [c, x, 0]
-      : h < 120 ? [x, c, 0]
-        : h < 180 ? [0, c, x]
-          : h < 240 ? [0, x, c]
-            : h < 300 ? [x, 0, c]
-              : [c, 0, x];
-
-    const candidate = values.map(v => Math.round((v + m) * 255));
-
-    const l1 = luminance([r, g, b]);
-    const l2 = luminance(candidate);
-    const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-
-    if (ratio >= 4.5) {
-      const score = Math.abs(light - l);
-      if (score < bestScore) {
-        best = candidate;
-        bestScore = score;
-      }
+function reverseArray(array) {
+  for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < 2; j++) {
+      array[i][j] = reverse(array[i][j]);
     }
   }
 
-  if (!best) best = luminance([r, g, b]) > 0.179 ? [0, 0, 0] : [255, 255, 255];
-
-  return "#" + best.map(v => v.toString(16).padStart(2, "0")).join("");
+  return array;
 }
 
 class Button {
@@ -237,21 +229,20 @@ class Runde {
 
   create() {
     this.running = true;
-    // Create Title
-    this.Fakecolor = randomColor();
     this.color = randomColor();
-    while (this.color == this.Fakecolor) {
-      this.color = randomColor()
-    } 
-    this.title = new Title(this.color[0], this.Fakecolor[1], this.parent);
-    this.Buttons = [];
+    // Create Title
+    this.title = new Title(randomColor()[0][0], this.color[0][1], this.parent);
+    console.info(this.color[0][1]);
+    this.buttons = [];
 
     // create Button
-    const RandomValue = random(0, 1);
-    let temp = new Button(this.color[0], this.Fakecolor[1], RandomValue, this.parent, false);
-    this.Buttons.push(temp);
-    temp = new Button(this.Fakecolor[0], this.color[1], Number(!RandomValue), this.parent, true);
-    this.Buttons.push(temp);
+    const randomIndex = random(0, 1);
+    this.color = reverseArray(this.color)
+    for (let i = 0; i < 2; i++) {
+      const temp = new Button(this.color[i][1], this.color[i][0], (randomIndex + i) % 2, this.parent, Boolean((i + 1) % 2));
+      this.buttons.push(temp);
+    }
+    
   }
 
   kill() {

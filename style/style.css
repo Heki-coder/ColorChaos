@@ -87,7 +87,6 @@ body {
 
 .Score {
     position: absolute;
-
     top: 5%;
     left: 50%;
 
@@ -1014,5 +1013,35 @@ body {
         width: 94%;
         padding: 10px 12px;
         font-size: 12px;
+    }
+}
+
+:root {
+    --theme: #a65cff;
+    --flash-color: #ffffff;
+}
+
+.screenFlash {
+    position: fixed;
+    inset: 0;
+
+    background: var(--flash-color);
+    opacity: 0;
+
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.screenFlash.active {
+    animation: flashEffect 0.3s ease-out;
+}
+
+@keyframes flashEffect {
+    0% {
+        opacity: 0.65;
+    }
+
+    100% {
+        opacity: 0;
     }
 }
