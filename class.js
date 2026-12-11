@@ -25,6 +25,13 @@ const farbcodes = [
 ];
 
 
+function checkDouble(color) {
+
+  const values = color.flat();
+
+  return new Set(values).size !== values.length;
+}
+
 function random(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
@@ -34,8 +41,8 @@ function randomColor() {
   const len = farben.length - 1;
   let resultArray = [];
   for (let i = 0; i < 2; i++) {
-    const colorIndex = random(0, len);
-    const colorHexIndex = random(0, len);
+    let colorIndex = random(0, len);
+    let colorHexIndex = random(0, len);
     const array = [farben[colorIndex], farbcodes[colorHexIndex]];
     resultArray.push(array);
   }
@@ -230,6 +237,10 @@ class Runde {
   create() {
     this.running = true;
     this.color = randomColor();
+
+    while (checkDouble(this.color)) {
+      this.color = randomColor();
+    }
     // Create Title
     this.title = new Title(randomColor()[0][0], this.color[0][1], this.parent);
     console.info(this.color[0][1]);
@@ -241,10 +252,8 @@ class Runde {
     for (let i = 0; i < 2; i++) {
       const temp = new Button(this.color[i][1], this.color[i][0], (randomIndex + i) % 2, this.parent, Boolean((i + 1) % 2));
       this.buttons.push(temp);
-    }
-    
+    } 
   }
-
   kill() {
     this.parent.remove();
   }
